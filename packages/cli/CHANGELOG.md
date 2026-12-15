@@ -1,5 +1,38 @@
 # Change Log
 
+## 1.48.0
+
+### Minor Changes
+
+- e3b86dd: support automated Management API access setup for new OSS installations
+
+  Use `--management-api-credentials-file` with `logto db seed` or `logto init` to create a Management API M2M application in the default tenant and save its credentials to an owner-only JSON file. This allows installation scripts to create users and configure Logto without first signing in to Console.
+
+  Sample credentials file:
+
+  ```json
+  {
+    "appId": "<generated-app-id>",
+    "appSecret": "<generated-app-secret>"
+  }
+  ```
+
+### Patch Changes
+
+- d9cd487: explain the `CREATEROLE` requirement when database seeding fails on role creation
+
+  When `logto db seed` or `logto init` fails with PostgreSQL error `42501` (`permission denied to create role`), the CLI now reports why Logto creates tenant roles for Row-Level Security, lists the three roles it expects to create, and explains how to grant `CREATEROLE` before retrying.
+
+- bbacc14: keep Logto running when PostgreSQL closes a connection
+
+  Previously, the whole process exited when an idle database connection was lost, for example during a database restart, a failover, or a network reset. Logto now logs the error and opens a new connection for the next query. A database restart while Logto is connecting is now retried as well.
+
+- Updated dependencies [26c7487]
+- Updated dependencies [2ab61ec]
+- Updated dependencies [6bb7857]
+  - @logto/connector-kit@5.3.0
+  - @logto/schemas@1.48.0
+
 ## 1.47.0
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # Change Log
 
+## 1.48.0
+
+### Patch Changes
+
+- Updated dependencies [d9cd487]
+- Updated dependencies [bbacc14]
+- Updated dependencies [e3b86dd]
+  - @logto/cli@1.48.0
+
 ## 1.47.0
 
 ### Patch Changes
